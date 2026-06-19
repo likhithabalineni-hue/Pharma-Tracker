@@ -1,0 +1,35 @@
+import React from "react";
+import "./App.css";
+
+function App() {
+  const medicines = [
+    { id: 1, name: "Paracetamol", stock: 120, price: 50 },
+    { id: 2, name: "Amoxicillin", stock: 80, price: 120 },
+    { id: 3, name: "Metformin", stock: 60, price: 90 }
+  ];
+
+  return (
+    <div className="container">
+      <h1>Pharmacy Management System</h1>
+      <div className="cards">
+        <div className="card"><h2>1284</h2><p>Total Medicines</p></div>
+        <div className="card"><h2>18</h2><p>Low Stock</p></div>
+        <div className="card"><h2>5</h2><p>Expiry Alerts</p></div>
+      </div>
+      <h2>Medicine Inventory</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Medicine</th><th>Stock</th><th>Price</th></tr>
+        </thead>
+        <tbody>
+          {medicines.map((m) => (
+            <tr key={m.id}>
+              <td>{m.id}</td><td>{m.name}</td><td>{m.stock}</td><td>₹{m.price}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+export default App;
